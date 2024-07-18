@@ -18,6 +18,7 @@ import Then
 ```swift
 // ❌
 public class BaseButton: UIControl {
+
     public typealias ViewBuilder = () -> [UIView]
 
 // ✅
