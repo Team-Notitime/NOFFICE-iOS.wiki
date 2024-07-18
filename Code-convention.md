@@ -59,22 +59,29 @@ public var onTap: Observable<Void> {
 - 관련 컴포넌트들은 ``// - 대문자 시작`` 주석으로 구분한다.
 ```swift
 // MARK: UI Component
-// - Padding view
-lazy var contentView = UIView()
-    
 // - Page title
 lazy var pageTitleLabel = UILabel().then {
-    $0.text = "약관에 동의해주세요"
+    $0.text = "그룹의 이름이 무엇인가요?"
     $0.setTypo(.heading3)
     $0.textColor = .grey800
 }
     
-// - Page description
-lazy var pageDescriptionLabel = UILabel().then {
-    $0.text = "여러분의 개인정보와 서비스 이용 권리를 잘 지켜드릴게요."
-    $0.setTypo(.body1m)
-    $0.textColor = .grey600
-    $0.numberOfLines = 0
+// - Textfield
+lazy var nameCountLabel = UILabel().then {
+    $0.text = "0/\(maxNameLength)"
+    $0.setTypo(.body3)
+}
+
+lazy var nameTextField = BaseTextField(
+    descriptionBuilder: {
+        [
+            BaseSpacer(),
+            nameCountLabel
+        ]
+    }
+).then {
+    $0.placeholder = "그룹명을 입력해주세요"
+    $0.styled(variant: .outlined, shape: .round)
 }
 ```
 
