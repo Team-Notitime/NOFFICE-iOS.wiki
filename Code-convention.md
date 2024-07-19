@@ -56,7 +56,7 @@ private var contentComponents: [UIView] = []
 
 private var footerComponents: [UIView] = []
 ```
-- 단, 두 변수의 연관성이 아주 높을 경우 붙여쓰기를 허용한다.
+- 단, 두 변수의 연관성이 높을 경우 붙여쓰기를 허용한다.
 ```swift
 private var _onTap: PublishSubject<Void> = PublishSubject()
 public var onTap: Observable<Void> {
