@@ -1,6 +1,6 @@
 # Naming
 ## Action
-- `+on+동사+a`: 컴포넌트로 외부(상위)로 전달하는 액션 
+- `on+동사+a`: 컴포넌트로 외부(상위)로 전달하는 액션 
   - e.g. `onTap` or `onTapButton`
 - `동사+a`: 상위에서 하위 컴포넌트로 전달하는 액션 
   - e.g. `tap` or `tapButton`
