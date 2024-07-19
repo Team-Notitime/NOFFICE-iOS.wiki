@@ -53,6 +53,7 @@ private var footerComponents: [UIView] = []
 private var headerComponents: [UIView] = []
 
 private var contentComponents: [UIView] = []
+
 private var footerComponents: [UIView] = []
 ```
 - 단, 두 변수의 연관성이 아주 높을 경우 붙여쓰기를 허용한다.
