@@ -75,10 +75,10 @@ baseView.addTodoButton.onTap
     .disposed(by: disposeBag)
 ```
 - `UIView.animation` 클로저의 경우, 상위 스코프의 owner를 재사용해도 캡처 문제가 발생하지 않았다. 왜 일까?
-- 단, self를 그대로 캡처하면 문제가 발생했다.
+- 단, self를 그대로 캡처하면 문제가 발생했다. ➡️ 상위 스코프에서 강한 참조로 전환되어 문제가 발생한 것.
 ---
--> 알았당! `UIView.animate`의 클로저 캡처가 실행되는 시점은 `onTap`이 실행되는 시점이다! `onTap`은 vc > view > button > onTap 구조로 존재하므로 vc가 해제되면 `onTap`도 해제되어 `UIView.animate`가 owner를 캡쳐할 일이 아예 없게된다. 즉, 클로저 내부에서 `[weak owner]`를 사용하지 않으면 `owner`를 강하게 캡쳐하는것이 맞지만, 이 경우엔 owner가 없다면 owner를 캡쳐할 일도 없게되는 것이다.
+- 알았당! `UIView.animate`의 클로저 캡처가 실행되는 시점은 `onTap`이 실행되는 시점이다! `onTap`은 vc > view > button > onTap 구조로 존재하므로 vc가 해제되면 `onTap`도 해제되어 `UIView.animate`가 owner를 캡쳐할 일이 아예 없게된다. 즉, 클로저 내부에서 `[weak owner]`를 사용하지 않으면 `owner`를 강하게 캡쳐하는것이 맞지만, 이 경우엔 owner가 없다면 owner를 캡쳐할 일도 없게되는 것이다.
 
--> 이와 다르게 첫번째 경우에는 owner 캡쳐를 가지고 있는 곳이 vc > view > collection view > data source > item 이다. 즉, item에서 클로저를 '저장'하고 있기 때문에 `[weak owner]`를 사용하지 않으면 반드시 강한 캡처로 저장되게 된다.
+- 이와 다르게 첫번째 경우에는 owner 캡쳐를 가지고 있는 곳이 vc > view > collection view > data source > item 이다. 즉, item에서 클로저를 '저장'하고 있기 때문에 `[weak owner]`를 사용하지 않으면 반드시 강한 캡처로 저장되게 된다.
 
--> 저장 되는 클로저가 상위 스코프이냐, 하위 스코프이냐에 따른 차이이다.
+- 저장 되는 클로저가 상위 스코프이냐, 하위 스코프이냐에 따른 차이이다.
