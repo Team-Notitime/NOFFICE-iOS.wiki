@@ -74,3 +74,4 @@ baseView.addTodoButton.onTap
     .disposed(by: disposeBag)
 ```
 - ❓ 의문점. `UIView.animation` 클로저의 경우, 상위 스코프의 owner를 재사용해도 캡처 문제가 발생하지 않았다. 왜 일까?
+- 단, self를 그대로 캡처하면 문제가 발생했다.
