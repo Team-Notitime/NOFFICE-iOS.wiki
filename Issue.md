@@ -15,7 +15,7 @@ reactor.state.map { $0.todos }
 ```
 - closure 캡쳐는 상위 스코프 내에서 일어난다.
 - `convertToTodo` 후행 클로저의 상위 스코프는 `map { }` 이다.
-- `map { }`에서 `self`를 약한 참조로 변경하였지만 `convertToTodo`의 클로저가 self(owner)에 대해 캡쳐하면서 암시적으로 강한 참조로 변경된다.
+- `map { }`에서 `.withUnretained(self)`구문을 통해 `self`를 약한 참조로 변경하였지만 `convertToTodo`의 클로저가 self(owner)에 대해 캡쳐하면서 암시적으로 강한 참조로 변경된다.
 
 ### ✅ 올바른 사용
 ```swift
