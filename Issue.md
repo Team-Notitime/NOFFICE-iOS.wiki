@@ -61,7 +61,7 @@ reactor.state.map { $0.timeOptions }
 ```
 - 중첩된 클로저 내에서 `weak`을 사용한 후 `guard let` 구문을 사용하는 것은 가능하다.
 
-## ❓ 의문점
+### ❓ 의문점
 ```swift
 baseView.addTodoButton.onTap
     .withUnretained(self)
