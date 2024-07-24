@@ -65,12 +65,12 @@ reactor.state.map { $0.timeOptions }
 baseView.addTodoButton.onTap
     .withUnretained(self)
     .subscribe(onNext: { owner, _ in
-        UIView.animate(withDuration: 0.25) { [weak owner] in
-            owner?.baseView.newTodoTextField.layer.opacity = 1.0
+        UIView.animate(withDuration: 0.25) {
+            owner.baseView.newTodoTextField.layer.opacity = 1.0
         }
         
         owner.baseView.newTodoTextField.textField.becomeFirstResponder()
-    })    
+    })
     .disposed(by: disposeBag)
 ```
-- `UIView.animation` 클로저의 경우, 일정 시간 후 소멸되므로 문제되지 않았지만 혹시 모르니 명시해주자.
+- ❓ 의문점. `UIView.animation` 클로저의 경우, 상위 스코프의 owner를 재사용해도 캡처 문제가 발생하지 않았다. 왜 일까?
