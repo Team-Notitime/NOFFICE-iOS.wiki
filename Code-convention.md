@@ -74,26 +74,26 @@ lazy var pageTitleLabel = UILabel().then {
     $0.setTypo(.heading3)
     $0.textColor = .grey800
 }
-    
-// - Textfield
-lazy var nameCountLabel = UILabel().then {
-    $0.text = "0/\(maxNameLength)"
-    $0.setTypo(.body3)
-}
-
-lazy var nameTextField = BaseTextField(
-    descriptionBuilder: {
-        [
-            BaseSpacer(),
-            nameCountLabel
-        ]
-    }
-).then {
-    $0.placeholder = "그룹명을 입력해주세요"
-    $0.styled(variant: .outlined, shape: .round)
-}
 ```
 
+- 다른 컴포넌트를 참조하는 컴포넌트를 위에 선언하고 참조되는 컴포넌트를 그 아래 선언한다.
+```swift
+// - Event date card
+lazy var eventDateCard = BaseCard() {
+    [
+        eventDateLabel
+    ]
+}.then {
+    $0.styled()
+}
+
+lazy var eventDateLabel = UILabel().then {
+    $0.text = "2024.07.27(토) 14:02"
+    $0.setTypo(.body1m)
+    $0.textColor = .grey800
+    $0.numberOfLines = 2
+}
+```
 ## Setup
 - 컴포넌트 별로 한 줄씩 여백을 둔다.
 ```swift
