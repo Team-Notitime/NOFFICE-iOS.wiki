@@ -5,6 +5,12 @@
 - `동사+a`: 상위에서 하위 컴포넌트로 전달하는 액션 
   - e.g. `tap` or `tapButton`
 
+## Usecase
+- `Get+a`: 서버, 혹은 로컬 DB에서 정보를 가져오는 동작.
+- `Create+a`: 서버, 혹은 로컬 DB에서 정보를 추가하는 동작.
+- `Update+a`: 서버, 혹은 로컬 DB에서 정보를 수정하는 동작.
+- `Delete+a`: 서버, 혹은 로컬 DB에서 정보를 삭제하는 동작.
+
 # Style
 ## Import
 - 애플 프레임워크(first party)
