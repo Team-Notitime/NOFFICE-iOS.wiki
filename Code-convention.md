@@ -1,4 +1,12 @@
 # Naming
+## Constant
+- 상수는 `UpperCamelCase`로 작성한다
+```swift
+static let ItemHeight: CGFloat = 166
+static let GroupSpacing: CGFloat = 8
+```
+- 일반적으로 `static let`로 선언하고, 제네릭 사용으로 인해 `static let` 사용이 불가능한 경우 `let`으로 선언한다.
+
 ## Action
 - `on+동사+a`: 컴포넌트로 외부(상위)로 전달하는 액션 
   - e.g. `onTap` or `onTapButton`
