@@ -6,6 +6,7 @@ static let ItemHeight: CGFloat = 166
 static let GroupSpacing: CGFloat = 8
 ```
 - 일반적으로 `static let`로 선언하고, 제네릭 사용으로 인해 `static let` 사용이 불가능한 경우 `let`으로 선언한다.
+> static으로 선언하는 이유는 외부에서 상수에 접근해야하는 경우 쉽게 하기 위함인데, 외부에서 접근하지 않는 상수에서도 static을 붙여야할지는 고민
 
 ## Action
 - `on+동사+a`: 컴포넌트로 외부(상위)로 전달하는 액션 
