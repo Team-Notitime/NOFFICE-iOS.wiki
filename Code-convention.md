@@ -78,6 +78,17 @@ public var onTap: Observable<Void> {
     return _onTap.asObservable()
 }
 ```
+- 주석이 있는 경우에도 한줄 띄워쓴다.
+```swift
+/// Title of the announcement
+public let title: String
+    
+/// Body text of the announcement
+public let body: String
+    
+/// Event date or deadline (optional)
+public let date: Date?
+```
 
 ## UI declaration
 - 관련 컴포넌트들은 ``// - 대문자 시작`` 주석으로 구분한다.
