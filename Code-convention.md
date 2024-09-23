@@ -11,10 +11,12 @@ static let GroupSpacing: CGFloat = 8
 ## Action
 - `on+동사+a`: 컴포넌트로 외부(상위)로 전달하는 액션 
   - e.g. `onTap` or `onTapButton`
-  - 주로 Subject나 컴플리션 핸들러로 구현됨
+  - 사용하는 경우: 하위 컴포넌트에서 발생한 액션을 상위 컴포넌트로 단순 전달할 때 e.g. Void
+  - 주로 Subject나 컴플리션 핸들러로 구현된다.
 - `동사+a`: 상위에서 하위 컴포넌트로 전달하는 액션 
   - e.g. `tap` or `tapButton`
-  - 주로 일반 메서드로 구현 됨
+  - 사용하는 경우: 상위 컴포넌트에서 발생하는 액션에 대해 로직을 실행시킬 때
+  - 주로 일반 메서드로 구현된다.
 
 ## Usecase
 - `Get+a`: 서버, 혹은 로컬 DB에서 정보를 가져오는 동작.
